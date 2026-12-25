@@ -2,8 +2,7 @@
 
 Personal developer portfolio for **Shruti Diwani** — Full-Stack Developer, Software Engineer, and Mobile App Developer.
 
-**Live Website:** [shruti-portfolio-ashen.vercel.app](https://shruti-portfolio-ashen.vercel.app/)  
-**Repository:** [github.com/Shruti-Diwani-1105/Shruti-Portfolio](https://github.com/Shruti-Diwani-1105/Shruti-Portfolio)
+**Live Website:** [shruti-portfolio-ashen.vercel.app](https://shruti-portfolio-ashen.vercel.app/)
 
 ---
 
