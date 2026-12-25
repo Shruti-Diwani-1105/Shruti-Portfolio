@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shruti — System Architecture Node Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/nodemap.css" />
+</head>
+<body>
+  <header class="node-header">
+    <div class="brand">&lt;shruti<span>.dev</span>/&gt;</div>
+
+    <nav class="format-switcher" aria-label="Compare portfolio formats">
+      <a href="../index.html" class="fmt-pill">01 Deck</a>
+      <a href="nodemap.html" class="fmt-pill active">02 Node Map</a>
+      <a href="swiss.html" class="fmt-pill">03 Swiss Grid</a>
+      <a href="ide.html" class="fmt-pill">04 Live IDE</a>
+      <a href="spotlight.html" class="fmt-pill">05 Spotlight</a>
+    </nav>
+
+    <span class="status-tag">Click any node to inspect</span>
+  </header>
+
+  <main class="nodemap-layout">
+    <!-- Interactive Architecture Graph Canvas -->
+    <section class="graph-canvas" aria-label="Interactive portfolio node graph">
+      <svg class="graph-lines" viewBox="0 0 800 560" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="400" y1="280" x2="170" y2="120" data-edge="frontend" />
+        <line x1="400" y1="280" x2="630" y2="120" data-edge="backend" />
+        <line x1="400" y1="280" x2="170" y2="430" data-edge="projects" />
+        <line x1="400" y1="280" x2="630" y2="430" data-edge="experience" />
+        <line x1="400" y1="280" x2="400" y2="485" data-edge="contact" />
+        <line x1="170" y1="120" x2="170" y2="430" data-edge="projects" />
+        <line x1="630" y1="120" x2="630" y2="430" data-edge="experience" />
+      </svg>
+
+      <button type="button" class="graph-node node-core active" style="left: 50%; top: 50%;" data-node="core">
+        <span class="node-id">CORE</span>
+        <strong>Shruti</strong>
+        <small>Full-Stack, SWE &amp; Mobile App Developer</small>
+      </button>
+
+      <button type="button" class="graph-node" style="left: 21%; top: 21%;" data-node="frontend">
+        <span class="node-id">UI LAYER</span>
+        <strong>Frontend</strong>
+        <small>React &bull; Next.js &bull; TS</small>
+      </button>
+
+      <button type="button" class="graph-node" style="left: 79%; top: 21%;" data-node="backend">
+        <span class="node-id">API &amp; DATA</span>
+        <strong>Backend</strong>
+        <small>Node &bull; Go &bull; Postgres</small>
+      </button>
+
+      <button type="button" class="graph-node" style="left: 21%; top: 77%;" data-node="projects">
+        <span class="node-id">WORK</span>
+        <strong>Projects</strong>
+        <small>4 Case Studies</small>
+      </button>
+
+      <button type="button" class="graph-node" style="left: 79%; top: 77%;" data-node="experience">
+        <span class="node-id">HISTORY</span>
+        <strong>Experience</strong>
+        <small>4+ Years</small>
+      </button>
+
+      <button type="button" class="graph-node" style="left: 50%; top: 87%;" data-node="contact">
+        <span class="node-id">CONNECT</span>
+        <strong>Contact</strong>
+        <small>diwanishruti05@gmail.com</small>
+      </button>
+    </section>
+
+    <!-- Right Live Inspector Drawer -->
+    <aside class="inspector-drawer" id="inspector-drawer" aria-live="polite">
+      <span class="drawer-tag" id="drawer-tag">CORE NODE // IDENTITY</span>
+      <h1 id="drawer-title">Shruti — Full-Stack, Software &amp; Mobile App Developer</h1>
+      <p id="drawer-desc" class="drawer-desc">
+        I design and build end-to-end software systems—combining resilient distributed backends with clean, accessible web interfaces.
+      </p>
+      <div id="drawer-content" class="drawer-content">
+        <div class="drawer-card">
+          <h3>Engineering Principles</h3>
+          <ul>
+            <li>End-to-end ownership from schema design to deployment</li>
+            <li>Measure latency and reliability before optimizing</li>
+            <li>Strong TypeScript contracts and automated testing</li>
+          </ul>
+        </div>
+        <div class="drawer-card">
+          <h3>Quick Metrics</h3>
+          <p>4+ years experience &bull; 20+ production apps &amp; APIs &bull; 99.9% uptime focus</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (() => {
+      const data = {
+        core: {
+          tag: 'CORE NODE // IDENTITY',
+          title: 'Shruti — Full-Stack, Software & Mobile App Developer',
+          desc: 'I design and build end-to-end software systems—combining resilient distributed backends with clean, accessible web interfaces.',
+          html: `
+            <div class="drawer-card">
+              <h3>Engineering Principles</h3>
+              <ul>
+                <li>End-to-end ownership from schema design to deployment</li>
+                <li>Measure latency and reliability before optimizing</li>
+                <li>Strong TypeScript contracts and automated testing</li>
+              </ul>
+            </div>
+            <div class="drawer-card">
+              <h3>Quick Metrics</h3>
+              <p>4+ years experience &bull; 20+ production apps &amp; APIs &bull; 99.9% uptime focus</p>
+            </div>`
+        },
+        frontend: {
+          tag: 'UI LAYER // CLIENT ARCHITECTURE',
+          title: 'Frontend & Product Craft',
+          desc: 'Building fast, accessible, type-safe interfaces with predictable state management and smooth interactions.',
+          html: `
+            <div class="drawer-card">
+              <h3>Core Technologies</h3>
+              <p>TypeScript, React, Next.js, HTML5/CSS3, Tailwind CSS, Zustand/Redux, Accessibility (WCAG)</p>
+            </div>
+            <div class="drawer-card">
+              <h3>Focus Areas</h3>
+              <ul>
+                <li>Component design systems &amp; zero-layout-shift UI</li>
+                <li>Web Workers, WebCrypto &amp; offline-first IndexedDB apps</li>
+              </ul>
+            </div>`
+        },
+        backend: {
+          tag: 'API & DATA // DISTRIBUTED SYSTEMS',
+          title: 'Backend, Databases & Cloud',
+          desc: 'Designing fault-tolerant APIs, asynchronous job queues, caching layers, and containerized cloud deployments.',
+          html: `
+            <div class="drawer-card">
+              <h3>Core Technologies</h3>
+              <p>Node.js, Go, Python (FastAPI), PostgreSQL, Redis, MongoDB, GraphQL, REST, Docker, Kubernetes, AWS</p>
+            </div>
+            <div class="drawer-card">
+              <h3>Focus Areas</h3>
+              <ul>
+                <li>Idempotent webhook/job processing &amp; dead-letter queues</li>
+                <li>SQL query tuning, indexing &amp; read-through caching</li>
+              </ul>
+            </div>`
+        },
+        projects: {
+          tag: 'WORK // PRODUCTION BUILDS',
+          title: 'Selected Engineering Projects',
+          desc: 'Four systems and full-stack applications built for scale, security, and developer productivity.',
+          html: `
+            <div class="drawer-card"><h3>PulseQueue (Go / Redis / Postgres)</h3><p>Distributed job &amp; webhook engine handling 15,000+ jobs/min with exponential backoff.</p></div>
+            <div class="drawer-card"><h3>DevMetrics (Next.js / TypeScript)</h3><p>DORA &amp; engineering velocity analytics platform with sub-200ms queries.</p></div>
+            <div class="drawer-card"><h3>CloudVault (React / FastAPI / S3)</h3><p>Zero-knowledge browser-encrypted file sharing using WebCrypto AES-GCM.</p></div>
+            <div class="drawer-card"><h3>QueryCraft (TypeScript / SQLite WASM)</h3><p>Interactive ER diagrammer &amp; offline SQL playground.</p></div>`
+        },
+        experience: {
+          tag: 'HISTORY // CAREER TIMELINE',
+          title: 'Experience & Impact',
+          desc: 'Delivering measurable performance gains and product features across cloud and fintech teams.',
+          html: `
+            <div class="drawer-card"><h3>2024—Present &bull; Full-Stack Software Engineer</h3><p>TechCorp Cloud Systems — Multi-tenant React/Node apps for 50k+ users; 42% lower P95 latency.</p></div>
+            <div class="drawer-card"><h3>2022—2024 &bull; Software Developer</h3><p>FinFlow Labs — Node.js &amp; Python microservices, shared UI library, Kubernetes rollouts.</p></div>
+            <div class="drawer-card"><h3>2021—2022 &bull; Junior Developer</h3><p>StartUp Studio — OAuth2 flows, onboarding, and SaaS webhook integrations.</p></div>`
+        },
+        contact: {
+          tag: 'CONNECT // AVAILABILITY',
+          title: 'Let’s Work Together',
+          desc: 'Currently open to Full-Stack Developer, Software Engineer, and Mobile App Developer opportunities (Remote / Hybrid).',
+          html: `
+            <div class="drawer-card">
+              <h3>Direct Channels</h3>
+              <p>Email: <a href="mailto:diwanishruti05@gmail.com" class="gold-link">diwanishruti05@gmail.com</a></p>
+              <p><a href="https://github.com/Shruti-Diwani-1105" target="_blank" rel="noopener noreferrer" class="gold-link">GitHub &nearr;</a> &nbsp;&bull;&nbsp; <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="gold-link">LinkedIn &nearr;</a></p>
+            </div>`
+        }
+      };
+
+      const nodes = document.querySelectorAll('.graph-node');
+      const edges = document.querySelectorAll('[data-edge]');
+      const tagEl = document.getElementById('drawer-tag');
+      const titleEl = document.getElementById('drawer-title');
+      const descEl = document.getElementById('drawer-desc');
+      const contentEl = document.getElementById('drawer-content');
+
+      nodes.forEach((node) => {
+        node.addEventListener('click', () => {
+          const key = node.dataset.node;
+          const item = data[key];
+          if (!item) return;
+
+          nodes.forEach((n) => n.classList.toggle('active', n === node));
+          edges.forEach((e) => e.classList.toggle('active', e.dataset.edge === key));
+          tagEl.textContent = item.tag;
+          titleEl.textContent = item.title;
+          descEl.textContent = item.desc;
+          contentEl.innerHTML = item.html;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

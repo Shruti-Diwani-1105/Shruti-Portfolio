@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shruti — Live IDE Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/ide.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="ide-topbar">
+    <div class="brand">&lt;shruti<span>.dev</span>/&gt;</div>
+
+    <nav class="format-switcher" aria-label="Compare portfolio formats">
+      <a href="../index.html" class="fmt-pill">01 Deck</a>
+      <a href="nodemap.html" class="fmt-pill">02 Node Map</a>
+      <a href="swiss.html" class="fmt-pill">03 Swiss Grid</a>
+      <a href="ide.html" class="fmt-pill active">04 Live IDE</a>
+      <a href="spotlight.html" class="fmt-pill">05 Spotlight</a>
+    </nav>
+
+    <div class="view-modes" role="group" aria-label="Editor layout">
+      <button type="button" class="mode-btn active" data-mode="split">Split</button>
+      <button type="button" class="mode-btn" data-mode="preview">Preview</button>
+      <button type="button" class="mode-btn" data-mode="code">Code</button>
+    </div>
+  </header>
+
+  <!-- IDE Workbench -->
+  <div class="ide-shell" id="ide-shell" data-mode="split">
+    <!-- Left File Explorer -->
+    <aside class="ide-explorer" aria-label="Portfolio files">
+      <div class="explorer-title">EXPLORER // SHRUTI-PORTFOLIO</div>
+      <div class="explorer-folder">&#9662; src/</div>
+      <button type="button" class="file-item active" data-file="about">
+        <span class="file-ext tsx">TSX</span> about.tsx
+      </button>
+      <button type="button" class="file-item" data-file="projects">
+        <span class="file-ext ts">TS</span> projects.ts
+      </button>
+      <button type="button" class="file-item" data-file="stack">
+        <span class="file-ext json">JSON</span> stack.json
+      </button>
+      <button type="button" class="file-item" data-file="experience">
+        <span class="file-ext md">MD</span> experience.md
+      </button>
+      <button type="button" class="file-item" data-file="contact">
+        <span class="file-ext sh">SH</span> contact.sh
+      </button>
+    </aside>
+
+    <!-- Center: Code + Live Preview -->
+    <div class="ide-main">
+      <!-- Open File Tabs -->
+      <div class="editor-tabs" role="tablist">
+        <button type="button" class="ed-tab active" data-file="about">about.tsx</button>
+        <button type="button" class="ed-tab" data-file="projects">projects.ts</button>
+        <button type="button" class="ed-tab" data-file="stack">stack.json</button>
+        <button type="button" class="ed-tab" data-file="experience">experience.md</button>
+        <button type="button" class="ed-tab" data-file="contact">contact.sh</button>
+      </div>
+
+      <div class="split-panes">
+        <!-- Source Code Pane -->
+        <section class="code-pane" aria-label="Source code">
+          <div class="pane-label">SOURCE CODE</div>
+          <pre class="code-view" id="code-view"></pre>
+        </section>
+
+        <!-- Live Rendered Preview Pane -->
+        <section class="preview-pane" aria-label="Live rendered preview">
+          <div class="pane-label">LIVE RENDERED PREVIEW</div>
+          <div class="preview-content" id="preview-content"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom IDE Status Bar -->
+  <footer class="ide-statusbar">
+    <div class="status-left">
+      <span class="branch">main*</span>
+      <span id="status-file">src/about.tsx</span>
+    </div>
+    <div class="status-right">
+      <span>TypeScript React</span>
+      <span>UTF-8</span>
+      <span class="status-ready">&#9679; Open to Roles</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const files = {
+        about: {
+          path: 'src/about.tsx',
+          code: `<span class="kw">export function</span> <span class="fn">DeveloperProfile</span>() {
+  <span class="kw">return</span> (
+    &lt;<span class="tag">Profile</span>
+      <span class="prop">name</span>=<span class="str">"Shruti"</span>
+      <span class="prop">role</span>=<span class="str">"Full-Stack Developer, Software Engineer &amp; Mobile App Developer"</span>
+      <span class="prop">experience</span>={<span class="str">"4+ years"</span>}
+      <span class="prop">shipped</span>={<span class="str">"20+ production apps &amp; APIs"</span>}
+      <span class="prop">focus</span>={[<span class="str">"Distributed Backends"</span>, <span class="str">"Type-Safe UI"</span>]}
+    /&gt;
+  );
+}`,
+          preview: `
+            <span class="pv-tag">DEVELOPER PROFILE</span>
+            <h1>Hi, I’m <span class="gold">Shruti</span>.</h1>
+            <p class="pv-lead">Full-Stack Developer, Software Engineer &amp; Mobile App Developer building resilient distributed backends, type-safe APIs, and fast, accessible web &amp; mobile interfaces.</p>
+            <div class="pv-stats">
+              <div><strong>4+ yrs</strong><span>Engineering</span></div>
+              <div><strong>20+</strong><span>Apps &amp; APIs</span></div>
+              <div><strong>99.9%</strong><span>Uptime Target</span></div>
+            </div>`
+        },
+        projects: {
+          path: 'src/projects.ts',
+          code: `<span class="kw">export const</span> <span class="fn">featuredProjects</span> = [
+  { <span class="prop">name</span>: <span class="str">"PulseQueue"</span>, <span class="prop">stack</span>: [<span class="str">"Go"</span>, <span class="str">"Redis"</span>, <span class="str">"PostgreSQL"</span>] },
+  { <span class="prop">name</span>: <span class="str">"DevMetrics"</span>, <span class="prop">stack</span>: [<span class="str">"Next.js"</span>, <span class="str">"TypeScript"</span>, <span class="str">"Prisma"</span>] },
+  { <span class="prop">name</span>: <span class="str">"CloudVault"</span>, <span class="prop">stack</span>: [<span class="str">"React"</span>, <span class="str">"FastAPI"</span>, <span class="str">"AWS S3"</span>] },
+  { <span class="prop">name</span>: <span class="str">"QueryCraft"</span>, <span class="prop">stack</span>: [<span class="str">"TypeScript"</span>, <span class="str">"SQLite WASM"</span>] }
+];`,
+          preview: `
+            <span class="pv-tag">SELECTED WORK</span>
+            <h2>Production Case Studies</h2>
+            <div class="pv-cards">
+              <div class="pv-card"><h3>PulseQueue</h3><p>Distributed job &amp; webhook engine processing 15,000+ jobs/min with Go, Redis Streams &amp; PostgreSQL.</p></div>
+              <div class="pv-card"><h3>DevMetrics</h3><p>Engineering velocity &amp; DORA analytics platform with Next.js, TypeScript &amp; sub-200ms SQL rollups.</p></div>
+              <div class="pv-card"><h3>CloudVault</h3><p>Zero-knowledge browser-encrypted file sharing using WebCrypto AES-GCM &amp; AWS S3.</p></div>
+              <div class="pv-card"><h3>QueryCraft</h3><p>Interactive SQL schema designer &amp; offline SQLite WebAssembly playground.</p></div>
+            </div>`
+        },
+        stack: {
+          path: 'src/stack.json',
+          code: `{
+  <span class="prop">"frontend"</span>: [<span class="str">"TypeScript"</span>, <span class="str">"React"</span>, <span class="str">"Next.js"</span>, <span class="str">"Tailwind"</span>],
+  <span class="prop">"backend"</span>: [<span class="str">"Node.js"</span>, <span class="str">"Go"</span>, <span class="str">"Python (FastAPI)"</span>, <span class="str">"GraphQL"</span>],
+  <span class="prop">"data"</span>: [<span class="str">"PostgreSQL"</span>, <span class="str">"Redis"</span>, <span class="str">"MongoDB"</span>, <span class="str">"Kafka"</span>],
+  <span class="prop">"cloud"</span>: [<span class="str">"Docker"</span>, <span class="str">"Kubernetes"</span>, <span class="str">"AWS"</span>, <span class="str">"Playwright"</span>]
+}`,
+          preview: `
+            <span class="pv-tag">CAPABILITIES</span>
+            <h2>Technical Stack</h2>
+            <div class="pv-cards">
+              <div class="pv-card"><h3>Frontend</h3><p>TypeScript, React, Next.js, HTML5/CSS3, Tailwind, a11y</p></div>
+              <div class="pv-card"><h3>Backend</h3><p>Node.js, Go, Python (FastAPI), REST, GraphQL, WebSockets</p></div>
+              <div class="pv-card"><h3>Databases</h3><p>PostgreSQL, Redis, MongoDB, Prisma, Kafka</p></div>
+              <div class="pv-card"><h3>Cloud &amp; QA</h3><p>Docker, Kubernetes, AWS, GitHub Actions, Playwright, Vitest</p></div>
+            </div>`
+        },
+        experience: {
+          path: 'src/experience.md',
+          code: `<span class="kw">## 2024—Present · Full-Stack Software Engineer</span>
+<span class="str">TechCorp Cloud Systems</span>
+- Multi-tenant React/Node apps for 50k+ MAU
+- Cut P95 API latency by 42% with Redis
+
+<span class="kw">## 2022—2024 · Software Developer</span>
+<span class="str">FinFlow Labs</span>
+- Node.js &amp; Python microservices + Kubernetes`,
+          preview: `
+            <span class="pv-tag">CAREER HISTORY</span>
+            <h2>Experience</h2>
+            <div class="pv-cards">
+              <div class="pv-card"><h3>2024—Present &bull; Full-Stack Software Engineer</h3><p>TechCorp Cloud Systems — Built multi-tenant React/Node features for 50k+ users; reduced P95 latency by 42%.</p></div>
+              <div class="pv-card"><h3>2022—2024 &bull; Software Developer</h3><p>FinFlow Labs — Developed Node.js &amp; Python microservices, shared UI library, and Kubernetes rollouts.</p></div>
+              <div class="pv-card"><h3>2021—2022 &bull; Junior Developer</h3><p>StartUp Studio — Shipped OAuth2 auth, onboarding flows, and webhook integrations.</p></div>
+            </div>`
+        },
+        contact: {
+          path: 'src/contact.sh',
+          code: `<span class="kw">#!/usr/bin/env bash</span>
+<span class="fn">echo</span> <span class="str">"Email: diwanishruti05@gmail.com"</span>
+<span class="fn">echo</span> <span class="str">"GitHub: https://github.com/Shruti-Diwani-1105"</span>
+<span class="fn">echo</span> <span class="str">"LinkedIn: https://linkedin.com/"</span>
+<span class="fn">echo</span> <span class="str">"Status: Open to Full-Stack, SWE &amp; Mobile App Dev Roles"</span>`,
+          preview: `
+            <span class="pv-tag">CONNECT</span>
+            <h2>Let’s Build Together</h2>
+            <p class="pv-lead">Currently open to Full-Stack Developer, Software Engineer &amp; Mobile App Developer opportunities (Remote / Hybrid).</p>
+            <div class="pv-card">
+              <h3>Direct Channels</h3>
+              <p><a href="mailto:diwanishruti05@gmail.com" class="gold-link">diwanishruti05@gmail.com</a></p>
+              <p><a href="https://github.com/Shruti-Diwani-1105" target="_blank" rel="noopener noreferrer" class="gold-link">GitHub &nearr;</a> &nbsp;&bull;&nbsp; <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="gold-link">LinkedIn &nearr;</a></p>
+            </div>`
+        }
+      };
+
+      const codeView = document.getElementById('code-view');
+      const previewContent = document.getElementById('preview-content');
+      const statusFile = document.getElementById('status-file');
+      const fileItems = document.querySelectorAll('.file-item');
+      const edTabs = document.querySelectorAll('.ed-tab');
+      const ideShell = document.getElementById('ide-shell');
+      const modeBtns = document.querySelectorAll('.mode-btn');
+
+      const openFile = (key) => {
+        const f = files[key];
+        if (!f) return;
+        codeView.innerHTML = f.code;
+        previewContent.innerHTML = f.preview;
+        statusFile.textContent = f.path;
+        fileItems.forEach((b) => b.classList.toggle('active', b.dataset.file === key));
+        edTabs.forEach((t) => t.classList.toggle('active', t.dataset.file === key));
+      };
+
+      fileItems.forEach((b) => b.addEventListener('click', () => openFile(b.dataset.file)));
+      edTabs.forEach((t) => t.addEventListener('click', () => openFile(t.dataset.file)));
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modeBtns.forEach((m) => m.classList.toggle('active', m === btn));
+          ideShell.setAttribute('data-mode', btn.dataset.mode);
+        });
+      });
+
+      openFile('about');
+    })();
+  </script>
+</body>
+</html>

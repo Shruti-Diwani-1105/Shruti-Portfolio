@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shruti — Full-Stack Developer, Software Engineer &amp; Mobile App Developer</title>
+  <meta name="description" content="Portfolio of Shruti, a Full-Stack Developer, Software Engineer, and Mobile App Developer building scalable web applications, mobile apps, distributed backends, and developer tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Mobile Top Bar -->
+  <header class="mobile-topbar">
+    <a href="#overview" class="brand">Shurti's <span>Portfolio</span></a>
+    <div class="mobile-topbar-actions">
+      <button id="theme-toggle-mobile" class="icon-btn" type="button" aria-label="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button id="mobile-menu-btn" class="icon-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Fixed Left Editorial Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Developer navigation and identity">
+      <div class="sidebar-top">
+        <div class="identity-row">
+          <div class="monogram" aria-hidden="true">S</div>
+          <div>
+            <a href="#overview" class="brand">Shurti's <span>Portfolio</span></a>
+            <p class="role-subtitle">Full-Stack, Software &amp; Mobile App Developer</p>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="Sections">
+          <a href="#overview" class="side-link active">
+            <span class="side-num">01</span>
+            <span>Overview</span>
+          </a>
+          <a href="#stack" class="side-link">
+            <span class="side-num">02</span>
+            <span>Capabilities</span>
+          </a>
+          <a href="#work" class="side-link">
+            <span class="side-num">03</span>
+            <span>Projects</span>
+          </a>
+          <a href="#education" class="side-link">
+            <span class="side-num">04</span>
+            <span>Education</span>
+          </a>
+          <a href="#contact" class="side-link">
+            <span class="side-num">05</span>
+            <span>Contact</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="assets/Shruti_Diwani_Resume.pdf" download="Shruti_Diwani_Resume.pdf" class="btn btn-primary btn-sm" style="width: 100%;">Download Resume &darr;</a>
+        <div class="sidebar-contact-list">
+          <div class="sidebar-contact-item">
+            <a href="https://github.com/Shruti-Diwani-1105" target="_blank" rel="noopener noreferrer" class="sidebar-contact-link" title="https://github.com/Shruti-Diwani-1105">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>github.com/Shruti-Diwani-1105</span>
+            </a>
+            <button type="button" class="copy-mini-btn" data-copy="https://github.com/Shruti-Diwani-1105" aria-label="Copy GitHub URL">Copy</button>
+          </div>
+          <div class="sidebar-contact-item">
+            <a href="mailto:diwanishruti05@gmail.com" class="sidebar-contact-link" title="diwanishruti05@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>diwanishruti05@gmail.com</span>
+            </a>
+            <button type="button" class="copy-mini-btn" data-copy="diwanishruti05@gmail.com" aria-label="Copy Email">Copy</button>
+          </div>
+          <div class="sidebar-contact-item">
+            <a href="tel:+919428479103" class="sidebar-contact-link" title="94284 79103">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>94284 79103</span>
+            </a>
+            <button type="button" class="copy-mini-btn" data-copy="94284 79103" aria-label="Copy Phone Number">Copy</button>
+          </div>
+        </div>
+        <div class="sidebar-footer-row">
+          <span class="theme-label">Theme</span>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Workbench -->
+    <main class="workspace" id="main-content">
+      <!-- 01. Overview Bento Grid -->
+      <section id="overview" class="work-section">
+        <div class="bento-hero">
+          <div class="bento-card bento-lead">
+            <span class="eyebrow">01 / ENGINEERING OVERVIEW</span>
+            <h1 class="hero-title">
+              Building <span class="gradient-text">resilient systems</span> &amp; crisp full-stack products.
+            </h1>
+            <p class="hero-subtitle">
+              I’m Shruti—a Full-Stack Developer, Software Engineer &amp; Mobile App Developer who bridges backend reliability with thoughtful frontend and mobile craft, from database schema design to production deployment.
+            </p>
+            <div class="hero-actions">
+              <a href="#work" class="btn btn-primary">Inspect Projects &rarr;</a>
+              <a href="assets/Shruti_Diwani_Resume.pdf" download="Shruti_Diwani_Resume.pdf" class="btn btn-secondary">Download Resume &darr;</a>
+              <a href="#contact" class="btn btn-secondary">Start a Conversation</a>
+            </div>
+          </div>
+
+          <div class="bento-card code-card" aria-label="Developer profile code">
+            <div class="code-card-header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              </div>
+              <div class="code-tabs" role="tablist">
+                <button class="code-tab active" role="tab" aria-selected="true" data-tab="profile">developer.ts</button>
+                <button class="code-tab" role="tab" aria-selected="false" data-tab="stack">stack.json</button>
+              </div>
+            </div>
+            <div class="code-card-body">
+              <pre class="code-panel active" id="tab-profile"><code><span class="tok-kw">const</span> <span class="tok-var">shruti</span> = {
+  <span class="tok-prop">role</span>: <span class="tok-str">"Full-Stack, Software &amp; Mobile App Developer"</span>,
+  <span class="tok-prop">level</span>: <span class="tok-str">"Fresher / Entry-Level"</span>,
+  <span class="tok-prop">strengths</span>: [
+    <span class="tok-str">"React &amp; Modern JavaScript"</span>,
+    <span class="tok-str">"Node.js, Python &amp; Gemini API"</span>,
+    <span class="tok-str">"SQL &amp; NoSQL Databases"</span>
+  ],
+  <span class="tok-prop">readyToContribute</span>: <span class="tok-bool">true</span>
+};</code></pre>
+              <pre class="code-panel" id="tab-stack"><code>{
+  <span class="tok-prop">"frontend"</span>: [<span class="tok-str">"React"</span>, <span class="tok-str">"HTML"</span>, <span class="tok-str">"CSS"</span>, <span class="tok-str">"JavaScript"</span>, <span class="tok-str">"Jetpack Compose"</span>],
+  <span class="tok-prop">"backend"</span>: [<span class="tok-str">"Node.js"</span>, <span class="tok-str">"Python"</span>, <span class="tok-str">"Kotlin"</span>],
+  <span class="tok-prop">"database"</span>: [<span class="tok-str">"MongoDB"</span>, <span class="tok-str">"MongoDB Compas"</span>, <span class="tok-str">"MySQL"</span>, <span class="tok-str">"PostgreSQL"</span>],
+  <span class="tok-prop">"apiIntegration"</span>: [<span class="tok-str">"Google Gemini API"</span>, <span class="tok-str">"openAPI"</span>],
+  <span class="tok-prop">"toolsPlatforms"</span>: [<span class="tok-str">"Git"</span>, <span class="tok-str">"GitHub"</span>, <span class="tok-str">"Visual Studio Code"</span>, <span class="tok-str">"Antigravity"</span>, <span class="tok-str">"ChatGPT Codex"</span>],
+  <span class="tok-prop">"deploymentTools"</span>: [<span class="tok-str">"Vercel"</span>, <span class="tok-str">"Netlify"</span>, <span class="tok-str">"Docker"</span>]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Technical Skills -->
+      <section id="stack" class="work-section">
+        <div class="section-head">
+          <span class="eyebrow">02 / CAPABILITIES</span>
+          <h2>Technical Skills</h2>
+        </div>
+
+        <div class="matrix-grid">
+          <div class="matrix-row">
+            <div class="matrix-label">Frontend</div>
+            <div class="matrix-items">
+              <span>React</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Jetpack Compose</span>
+            </div>
+          </div>
+          <div class="matrix-row">
+            <div class="matrix-label">Backend</div>
+            <div class="matrix-items">
+              <span>Node.js</span><span>Python</span><span>Kotlin</span>
+            </div>
+          </div>
+          <div class="matrix-row">
+            <div class="matrix-label">Database</div>
+            <div class="matrix-items">
+              <span>MongoDB</span><span>MongoDB Compas</span><span>MySQL</span><span>PostgreSQL</span>
+            </div>
+          </div>
+          <div class="matrix-row">
+            <div class="matrix-label">API &amp; Integration</div>
+            <div class="matrix-items">
+              <span>Google Gemini API</span><span>openAPI</span>
+            </div>
+          </div>
+          <div class="matrix-row">
+            <div class="matrix-label">Tools &amp; Platforms</div>
+            <div class="matrix-items">
+              <span>Git</span><span>GitHub</span><span>Visual Studio Code</span><span>Antigravity</span><span>ChatGPT Codex</span>
+            </div>
+          </div>
+          <div class="matrix-row">
+            <div class="matrix-label">Deployment Tools</div>
+            <div class="matrix-items">
+              <span>Vercel</span><span>Netlify</span><span>Render</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Interactive Project Inspector (Master-Detail Format) -->
+      <section id="work" class="work-section">
+        <div class="section-head">
+          <span class="eyebrow">03 / SELECTED WORK</span>
+          <h2>Projects</h2>
+        </div>
+
+        <div class="inspector-shell">
+          <div class="inspector-list" id="inspector-list" role="listbox" aria-label="Projects list">
+            <button class="inspector-item active" type="button" data-project="statementforge" data-category="backend fullstack" role="option" aria-selected="true">
+              <span class="item-index">01</span>
+              <div class="item-meta">
+                <strong>StatementForge</strong>
+                <span>Automated Bank Statement Parser &amp; Accounting Hub</span>
+              </div>
+              <span class="item-tag">FinTech / AI</span>
+            </button>
+
+            <button class="inspector-item" type="button" data-project="smarthotel" data-category="fullstack" role="option" aria-selected="false">
+              <span class="item-index">02</span>
+              <div class="item-meta">
+                <strong>Smart Hotel System</strong>
+                <span>Hotel &amp; Restaurant Management Suite</span>
+              </div>
+              <span class="item-tag">Desktop / Mobile</span>
+            </button>
+
+            <button class="inspector-item" type="button" data-project="studyai" data-category="fullstack backend" role="option" aria-selected="false">
+              <span class="item-index">03</span>
+              <div class="item-meta">
+                <strong>StudyAI</strong>
+                <span>Smart Learning &amp; AI-Powered Revision Assistant</span>
+              </div>
+              <span class="item-tag">AI / Full-Stack</span>
+            </button>
+
+            <button class="inspector-item" type="button" data-project="smartcart" data-category="fullstack" role="option" aria-selected="false">
+              <span class="item-index">04</span>
+              <div class="item-meta">
+                <strong>Smart Cart</strong>
+                <span>Full-Stack Mobile E-Commerce Web Application</span>
+              </div>
+              <span class="item-tag">Mobile / Full-Stack</span>
+            </button>
+
+            <button class="inspector-item" type="button" data-project="statementparser" data-category="backend fullstack" role="option" aria-selected="false">
+              <span class="item-index">05</span>
+              <div class="item-meta">
+                <strong>StatementParser</strong>
+                <span>Offline Bank Statement PDF to Excel Converter</span>
+              </div>
+              <span class="item-tag">Desktop / FinTech</span>
+            </button>
+          </div>
+
+          <article class="inspector-detail" id="inspector-detail" aria-live="polite">
+            <div class="detail-top">
+              <span class="detail-badge" id="detail-badge">FinTech &amp; Desktop AI</span>
+              <a href="https://github.com/Shruti-Diwani-1105/StatementForge" target="_blank" rel="noopener noreferrer" class="detail-link" id="detail-repo">View Source &nearr;</a>
+            </div>
+            <h3 class="detail-title" id="detail-title">StatementForge — Automated Bank Statement Parser and Accounting Hub</h3>
+            <p class="detail-summary" id="detail-summary">
+              Cross-platform desktop application built with Python and PyQt6 that automates the extraction, verification, and conversion of bank statements from 15+ Indian banks into standardized Excel, AI financial, and Tally ERP reports.
+            </p>
+            <div class="detail-block">
+              <h4>Key Features &amp; Architecture</h4>
+              <ul id="detail-points">
+                <li>Processes digital and scanned PDFs from 15+ banks using pdfplumber, Tesseract OCR, and OpenCV preprocessing.</li>
+                <li>AI-based bank format detection, duplicate transaction finder, and automated AI financial report.</li>
+                <li>Generates standardized multi-sheet Excel (.xlsx), Tally ERP/Prime exports, and automated email report dispatches.</li>
+                <li>Secure bcrypt authentication, MongoDB Atlas (pymongo) cloud history tracking, and standalone Windows .exe release.</li>
+              </ul>
+            </div>
+            <div class="detail-tech" id="detail-tech">
+              <span>Python</span><span>PyQt6</span><span>Tesseract OCR</span><span>OpenCV</span><span>pdfplumber</span><span>openpyxl</span><span>MongoDB Atlas</span><span>Matplotlib</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04. Education Ledger -->
+      <section id="education" class="work-section">
+        <div class="section-head">
+          <span class="eyebrow">04 / EDUCATION</span>
+          <h2>Academic Background</h2>
+        </div>
+
+        <div class="ledger">
+          <article class="ledger-row">
+            <div class="ledger-left">
+              <span class="ledger-date">2023 — 2027 &bull; CGPA: 8.58</span>
+              <h3>Bachelor’s Degree in Information Technology</h3>
+              <p class="ledger-company">U.V.Patel College of Engineering<br />Ganpat University, Kherva, Mehsana</p>
+            </div>
+            <ul class="ledger-right">
+              <li>Focused on Data Structures &amp; Algorithms, Database Management Systems (PostgreSQL, MySQL, Oracle), and Web Technologies.</li>
+              <li>Built full-stack academic and capstone projects using React, Node.js, Python, and Vercel.</li>
+            </ul>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-left">
+              <span class="ledger-date">2022 — 2023 &bull; 57.54%</span>
+              <h3>Higher Secondary School (12th)</h3>
+              <p class="ledger-company">Multipurpose Sarva Vidyalaya High School, Kadi</p>
+            </div>
+            <ul class="ledger-right">
+              <li>Completed Higher Secondary education in the Science &amp; Mathematics stream.</li>
+              <li>Developed foundational problem-solving skills in Mathematics and Computer Science.</li>
+            </ul>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-left">
+              <span class="ledger-date">2020 — 2021 &bull; 87%</span>
+              <h3>Secondary School (10th)</h3>
+              <p class="ledger-company">Ku. Tejal Damji Velani Kanya High School, Nakhatrana</p>
+            </div>
+            <ul class="ledger-right">
+              <li>Completed Secondary School Certificate with strong academic performance across Mathematics, Science, and Computing.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 05. Contact -->
+      <section id="contact" class="work-section">
+        <div class="section-head">
+          <span class="eyebrow">05 / CONTACT</span>
+          <h2>Let’s build something reliable</h2>
+        </div>
+
+        <div class="contact-bento">
+          <div class="bento-card contact-summary">
+            <p class="hero-subtitle">
+              Open to Full-Stack Developer, Software Engineer, and Mobile App Developer roles, technical collaborations, and challenging product builds.
+            </p>
+            <div class="copy-box">
+              <span class="copy-label">Email</span>
+              <div class="copy-row">
+                <a href="mailto:diwanishruti05@gmail.com" id="email-text">diwanishruti05@gmail.com</a>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">Copy</button>
+              </div>
+            </div>
+            <div class="copy-box">
+              <span class="copy-label">Resume</span>
+              <div class="copy-row">
+                <span>Shruti_Diwani_Resume.pdf</span>
+                <a href="assets/Shruti_Diwani_Resume.pdf" download="Shruti_Diwani_Resume.pdf" class="btn btn-secondary btn-sm">Download &darr;</a>
+              </div>
+            </div>
+            <p class="availability-note">Remote / Hybrid &bull; Open to Relocation</p>
+          </div>
+
+          <form class="bento-card contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your Full Name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Role inquiry, project collaboration..." required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="3" placeholder="Tell me about your team, role, or project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <footer class="workspace-footer">
+        <p>&copy; <span id="current-year"></span> Shruti. Built with semantic HTML, CSS &amp; vanilla JS.</p>
+        <a href="#overview">Top &uarr;</a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shruti — Spotlight Command-Palette Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/spotlight.css" />
+</head>
+<body>
+  <header class="spot-topbar">
+    <div class="brand">&lt;shruti<span>.dev</span>/&gt;</div>
+
+    <nav class="format-switcher" aria-label="Compare portfolio formats">
+      <a href="../index.html" class="fmt-pill">01 Deck</a>
+      <a href="nodemap.html" class="fmt-pill">02 Node Map</a>
+      <a href="swiss.html" class="fmt-pill">03 Swiss Grid</a>
+      <a href="ide.html" class="fmt-pill">04 Live IDE</a>
+      <a href="spotlight.html" class="fmt-pill active">05 Spotlight</a>
+    </nav>
+
+    <span class="kbd-hint"><kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>Enter</kbd></span>
+  </header>
+
+  <main class="spot-stage">
+    <div class="spot-intro">
+      <span class="spot-eyebrow">COMMAND-PALETTE PORTFOLIO // SHRUTI</span>
+      <h1>Search anything about my <span class="gold">engineering work</span>.</h1>
+    </div>
+
+    <!-- Spotlight Command Window -->
+    <section class="palette-box" aria-label="Portfolio command palette">
+      <div class="search-row">
+        <span class="search-icon" aria-hidden="true">&#8984;</span>
+        <input
+          type="text"
+          id="spot-search"
+          placeholder="Search skills, projects, experience (e.g. Go, React, PulseQueue, contact)..."
+          autocomplete="off"
+          aria-label="Search portfolio"
+        />
+        <button type="button" class="clear-btn" id="spot-clear" hidden>Esc</button>
+      </div>
+
+      <div class="quick-filters" role="group" aria-label="Quick categories">
+        <button type="button" class="q-chip active" data-cat="all">All</button>
+        <button type="button" class="q-chip" data-cat="about">About</button>
+        <button type="button" class="q-chip" data-cat="project">Projects</button>
+        <button type="button" class="q-chip" data-cat="stack">Stack</button>
+        <button type="button" class="q-chip" data-cat="experience">Experience</button>
+        <button type="button" class="q-chip" data-cat="contact">Contact</button>
+      </div>
+
+      <div class="palette-split">
+        <!-- Results List -->
+        <div class="results-list" id="results-list" role="listbox" aria-label="Matching items"></div>
+
+        <!-- Selected Item Detail -->
+        <article class="result-detail" id="result-detail" aria-live="polite"></article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const items = [
+        {
+          id: 'about',
+          cat: 'about',
+          badge: 'PROFILE',
+          title: 'Shruti — Full-Stack Developer, Software Engineer & Mobile App Developer',
+          sub: '4+ yrs • 20+ apps & APIs • 99.9% reliability',
+          keywords: 'shruti full-stack software engineer mobile app developer about bio overview',
+          body: '<p>I design and ship resilient full-stack applications—from distributed backend APIs and PostgreSQL schemas to fast, accessible React &amp; TypeScript interfaces.</p><ul><li>End-to-end ownership from architecture to CI/CD</li><li>Strong focus on latency, observability, and clean UX</li></ul>'
+        },
+        {
+          id: 'pulsequeue',
+          cat: 'project',
+          badge: 'PROJECT // SYSTEMS',
+          title: 'PulseQueue — Distributed Job & Webhook Engine',
+          sub: 'Go • Redis Streams • PostgreSQL • React • Docker',
+          keywords: 'pulsequeue go redis postgresql react docker queue webhook systems',
+          body: '<p>Fault-tolerant background job scheduler and webhook delivery engine with exponential backoff and dead-letter replay.</p><ul><li>Processes 15,000+ jobs/min with Go worker pools</li><li>PostgreSQL audit logs &amp; Prometheus latency histograms</li></ul>'
+        },
+        {
+          id: 'devmetrics',
+          cat: 'project',
+          badge: 'PROJECT // FULL-STACK',
+          title: 'DevMetrics — Engineering Velocity & DORA Analytics',
+          sub: 'Next.js • TypeScript • Node.js • PostgreSQL • Prisma',
+          keywords: 'devmetrics nextjs typescript nodejs postgresql prisma dora analytics fullstack',
+          body: '<p>Full-stack analytics platform ingesting GitHub PRs, CI runs, and incident webhooks to compute deployment frequency and lead time.</p><ul><li>Sub-200ms chart queries via pre-aggregated SQL rollups</li><li>End-to-end TypeScript contracts across API &amp; UI</li></ul>'
+        },
+        {
+          id: 'cloudvault',
+          cat: 'project',
+          badge: 'PROJECT // SECURITY',
+          title: 'CloudVault — Zero-Knowledge Encrypted File Sharing',
+          sub: 'React • WebCrypto • FastAPI • AWS S3 • Redis',
+          keywords: 'cloudvault react webcrypto fastapi python aws s3 redis security encryption',
+          body: '<p>End-to-end encrypted file transfer app where AES-256-GCM encryption happens in the browser before streaming presigned chunks to S3.</p><ul><li>Keys remain in the URL fragment—never sent to servers</li><li>Redis TTL counters for download limits &amp; expiration</li></ul>'
+        },
+        {
+          id: 'querycraft',
+          cat: 'project',
+          badge: 'PROJECT // DEVTOOL',
+          title: 'QueryCraft — Interactive SQL Schema & Query Studio',
+          sub: 'TypeScript • React • Web Workers • SQLite WASM',
+          keywords: 'querycraft typescript react wasm sqlite indexeddb sql frontend',
+          body: '<p>Browser-based ER diagrammer and SQL playground with instant DDL export and offline IndexedDB persistence.</p><ul><li>Runs SQLite WebAssembly inside a Web Worker</li><li>60fps interactive SVG schema canvas</li></ul>'
+        },
+        {
+          id: 'stack-fe',
+          cat: 'stack',
+          badge: 'STACK // FRONTEND',
+          title: 'Frontend & UI Engineering',
+          sub: 'TypeScript • React • Next.js • Tailwind • a11y',
+          keywords: 'frontend typescript react nextjs html css tailwind accessibility',
+          body: '<p>Building responsive, accessible, type-safe web interfaces with predictable state management and high Lighthouse performance.</p>'
+        },
+        {
+          id: 'stack-be',
+          cat: 'stack',
+          badge: 'STACK // BACKEND & CLOUD',
+          title: 'Backend, Data & Infrastructure',
+          sub: 'Node.js • Go • Python • PostgreSQL • Redis • Docker • K8s • AWS',
+          keywords: 'backend nodejs go python fastapi postgresql redis mongodb docker kubernetes aws graphql rest',
+          body: '<p>Designing scalable REST/GraphQL APIs, event-driven queues, tuned SQL schemas, and automated CI/CD pipelines.</p>'
+        },
+        {
+          id: 'exp-1',
+          cat: 'experience',
+          badge: '2024 — PRESENT',
+          title: 'Full-Stack Software Engineer @ TechCorp Cloud Systems',
+          sub: 'React • TypeScript • Node.js • Redis • PostgreSQL',
+          keywords: 'experience techcorp full-stack software engineer 2024 react node redis',
+          body: '<ul><li>Built multi-tenant dashboard features serving 50k+ monthly active users.</li><li>Reduced P95 API latency by 42% with Redis caching and composite indexes.</li><li>Automated E2E and integration checks using Playwright and Vitest.</li></ul>'
+        },
+        {
+          id: 'exp-2',
+          cat: 'experience',
+          badge: '2022 — 2024',
+          title: 'Software Developer @ FinFlow Labs',
+          sub: 'Node.js • Python • GraphQL • Docker • Kubernetes',
+          keywords: 'experience finflow software developer 2022 microservices kubernetes',
+          body: '<ul><li>Built REST &amp; GraphQL microservices for real-time transaction reconciliation.</li><li>Shipped a shared accessible UI component library across 4 internal web apps.</li><li>Migrated containerized services to Kubernetes with zero-downtime rollouts.</li></ul>'
+        },
+        {
+          id: 'contact',
+          cat: 'contact',
+          badge: 'CONNECT',
+          title: 'Contact Shruti — Open to Engineering Roles',
+          sub: 'diwanishruti05@gmail.com • Remote / Hybrid',
+          keywords: 'contact email github linkedin hire remote',
+          body: '<p>Email: <a href="mailto:diwanishruti05@gmail.com" class="gold-link">diwanishruti05@gmail.com</a></p><p><a href="https://github.com/Shruti-Diwani-1105" target="_blank" rel="noopener noreferrer" class="gold-link">GitHub &nearr;</a> &nbsp;&bull;&nbsp; <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="gold-link">LinkedIn &nearr;</a></p>'
+        }
+      ];
+
+      const searchEl = document.getElementById('spot-search');
+      const clearBtn = document.getElementById('spot-clear');
+      const listEl = document.getElementById('results-list');
+      const detailEl = document.getElementById('result-detail');
+      const chips = document.querySelectorAll('.q-chip');
+
+      let activeCat = 'all';
+      let selectedIndex = 0;
+      let filtered = [...items];
+
+      const renderDetail = (item) => {
+        if (!item) {
+          detailEl.innerHTML = '<p class="empty-msg">No matching items. Try another keyword.</p>';
+          return;
+        }
+        detailEl.innerHTML = `
+          <span class="detail-badge">${item.badge}</span>
+          <h2>${item.title}</h2>
+          <p class="detail-sub">${item.sub}</p>
+          <div class="detail-body">${item.body}</div>
+        `;
+      };
+
+      const renderList = () => {
+        const q = searchEl.value.trim().toLowerCase();
+        clearBtn.hidden = !q;
+
+        filtered = items.filter((item) => {
+          const catMatch = activeCat === 'all' || item.cat === activeCat;
+          const textMatch = !q || item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q) || item.keywords.includes(q);
+          return catMatch && textMatch;
+        });
+
+        if (selectedIndex >= filtered.length) selectedIndex = 0;
+
+        listEl.innerHTML = '';
+        filtered.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `result-item${idx === selectedIndex ? ' active' : ''}`;
+          btn.innerHTML = `<span class="r-badge">${item.badge}</span><strong>${item.title}</strong><small>${item.sub}</small>`;
+          btn.addEventListener('click', () => {
+            selectedIndex = idx;
+            renderList();
+          });
+          listEl.appendChild(btn);
+        });
+
+        renderDetail(filtered[selectedIndex]);
+      };
+
+      searchEl.addEventListener('input', () => {
+        selectedIndex = 0;
+        renderList();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchEl.value = '';
+        selectedIndex = 0;
+        renderList();
+        searchEl.focus();
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCat = chip.dataset.cat;
+          chips.forEach((c) => c.classList.toggle('active', c === chip));
+          selectedIndex = 0;
+          renderList();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' && filtered.length) {
+          e.preventDefault();
+          selectedIndex = (selectedIndex + 1) % filtered.length;
+          renderList();
+        } else if (e.key === 'ArrowUp' && filtered.length) {
+          e.preventDefault();
+          selectedIndex = (selectedIndex - 1 + filtered.length) % filtered.length;
+          renderList();
+        } else if (e.key === 'Escape') {
+          searchEl.value = '';
+          selectedIndex = 0;
+          renderList();
+        }
+      });
+
+      renderList();
+    })();
+  </script>
+</body>
+</html>

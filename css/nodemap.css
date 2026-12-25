@@ -1,0 +1,217 @@
+:root {
+  --bg: #110e13;
+  --bg-alt: #18131c;
+  --surface: #1e1824;
+  --border: #342b3d;
+  --text: #faf6ee;
+  --muted: #b7abc2;
+  --gold: #F5E2AB;
+  --lavender: #AA87AF;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.node-header {
+  height: 60px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand { font-family: var(--font-mono); font-weight: 700; }
+.brand span { color: var(--gold); }
+
+.format-switcher {
+  display: flex;
+  gap: 6px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.fmt-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.fmt-pill.active {
+  background: var(--gold);
+  color: #161119;
+  font-weight: 700;
+}
+
+.status-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--lavender);
+}
+
+.nodemap-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  min-height: calc(100vh - 60px);
+}
+
+.graph-canvas {
+  position: relative;
+  min-height: 540px;
+  background-image: radial-gradient(rgba(170, 135, 175, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.graph-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.graph-lines line {
+  stroke: #3b3045;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.graph-lines line.active {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+}
+
+.graph-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  min-width: 155px;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.graph-node:hover {
+  transform: translate(-50%, -53%);
+  border-color: var(--lavender);
+}
+
+.graph-node.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(245, 226, 171, 0.25), 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.node-core {
+  background: linear-gradient(145deg, #271f2e 0%, #1c1622 100%);
+  border-color: var(--lavender);
+}
+
+.node-id {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--lavender);
+  font-weight: 700;
+}
+
+.graph-node strong {
+  font-size: 1rem;
+  color: var(--gold);
+}
+
+.graph-node small {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.inspector-drawer {
+  padding: 36px 32px;
+  background: var(--bg-alt);
+  overflow-y: auto;
+}
+
+.drawer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--lavender);
+  font-weight: 700;
+}
+
+.inspector-drawer h1 {
+  margin: 8px 0 10px;
+  font-size: 1.65rem;
+  color: var(--gold);
+}
+
+.drawer-desc {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.drawer-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  color: var(--gold);
+}
+
+.drawer-card p,
+.drawer-card ul {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.drawer-card ul { padding-left: 18px; }
+
+.gold-link { color: var(--gold); font-family: var(--font-mono); font-weight: 600; }
+
+@media (max-width: 960px) {
+  .nodemap-layout { grid-template-columns: 1fr; }
+  .graph-canvas { min-height: 460px; border-right: none; border-bottom: 1px solid var(--border); }
+  .status-tag { display: none; }
+}
